@@ -2,6 +2,12 @@
 
 xv6 (MIT) çekirdeği üzerinde Task 1 ve Task 2 çalışmaları. Her klasör kendi başına derlenip çalışan bir xv6 kopyasıdır.
 
+!!!!! Repoyu clonelamadan önce şu komutu çalıştırın:
+cd ~/<eski xv6 klasörü>
+make clean
+git checkout main
+git pull
+
 | Klasör | İçerik |
 |---|---|
 | `task1-part1/` | Task 1 Part I: `getreadcount()` sistem çağrısı, sayaç spinlock ile korunuyor |
