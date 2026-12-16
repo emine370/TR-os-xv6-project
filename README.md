@@ -105,3 +105,6 @@ Program 30, 20 ve 10 biletli üç süreç başlatır ve 10 kez ölçüm yazdır�
 - **Eski derleme hatası:** `make clean` yapıp tekrar deneyin.
 - **QEMU kapanmıyor:** `Ctrl+A`, sonra `X`. Arka planda kalmışsa `pkill qemu-system-i386`.
 - **WSL'de dosyalar yavaş:** projeyi `/mnt/c/...` altında değil, `~` altında tutun.
+
+| `ostep-projects/concurrency-xv6-threads/src/` | Task 3: kernel thread'ler (`clone()`, `join()`, `thread_create`, ticket lock). Test: `threadtest` |
+| `ostep-projects/vm-xv6-intro/src/` | Task 4: NULL pointer koruması ve `mprotect()`/`munprotect()`. Test: `nulltest`, `vmtest` |
