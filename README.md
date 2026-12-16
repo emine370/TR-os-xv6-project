@@ -1,6 +1,6 @@
 # SENG 305 Term Project: xv6
 
-xv6 (MIT) çekirdeği üzerinde Task 1 ve Task 2 çalışmaları. Her klasör kendi başına derlenip çalışan bir xv6 kopyasıdır.
+xv6 (MIT) çekirdeği üzerinde Task 1–4 çalışmaları. Her klasör kendi başına derlenip çalışan bir xv6 kopyasıdır.
 
 !!!!! Repoyu clonelamadan önce şu komutu çalıştırın:
 cd ~/<eski xv6 klasörü>
@@ -13,6 +13,8 @@ git pull
 | `task1-part1/` | Task 1 Part I: `getreadcount()` sistem çağrısı, sayaç spinlock ile korunuyor |
 | `task1-part2/` | Task 1 Part II: Part I + her sistem çağrısını `ad -> dönüş değeri` olarak yazdıran izleme |
 | `task2-lottery/` | Task 2 Part I: Part I + piyango zamanlayıcı (`settickets`, `getpinfo`, `lotterytest`) |
+| `ostep-projects/concurrency-xv6-threads/src/` | Task 3: kernel thread'ler (`clone()`, `join()`, `thread_create`, ticket lock) |
+| `ostep-projects/vm-xv6-intro/src/` | Task 4: NULL pointer koruması, `mprotect()` / `munprotect()` |
 
 > Part II izleme çıktısı Part I'in testini bozduğu için ayrı klasörde tutulur. Task 1 testleri `task1-part1` ile çalıştırılır.
 
@@ -99,12 +101,40 @@ lotterytest
 
 Program 30, 20 ve 10 biletli üç süreç başlatır ve 10 kez ölçüm yazdırır. Her satırda sırasıyla ölçüm numarası ve bu üç sürecin şimdiye kadar kazandığı zaman dilimi sayısı (`ticks`) vardır. Oran yaklaşık 3:2:1 olmalıdır. Örnek bir çalıştırmanın son satırı: `10 827 554 272`.
 
-## 7. Sık karşılaşılan sorunlar
+## 7. Task 3 (kernel threads)
+
+```
+cd ~/TR-os-xv6-project/ostep-projects/concurrency-xv6-threads/src
+make qemu-nox
+```
+
+xv6 içinde:
+
+```
+threadtest
+```
+
+9 testte 12 kontrol yapılır; sonunda `threadtest: 12 passed, 0 failed` ve `ALL TESTS PASSED` görülmelidir. Test 3'teki kilitsiz sayaç her çalıştırmada farklı çıkar ve 200000'den küçüktür; bu beklenen davranıştır.
+
+## 8. Task 4 (virtual memory)
+
+```
+cd ~/TR-os-xv6-project/ostep-projects/vm-xv6-intro/src
+make qemu-nox
+```
+
+xv6 içinde:
+
+```
+nulltest
+vmtest
+```
+
+`nulltest`, `trap 14 ... addr 0x0--kill proc` yazıp kapanır. `vmtest` sonunda `27 passed, 0 failed` ve `ALL TESTS PASSED` yazar. Aradaki `trap 14` satırları beklenen davranıştır.
+
+## 9. Sık karşılaşılan sorunlar
 
 - **Testler boş çıktı veriyor:** `expect` kurulu değildir (`sudo apt install expect`).
 - **Eski derleme hatası:** `make clean` yapıp tekrar deneyin.
 - **QEMU kapanmıyor:** `Ctrl+A`, sonra `X`. Arka planda kalmışsa `pkill qemu-system-i386`.
 - **WSL'de dosyalar yavaş:** projeyi `/mnt/c/...` altında değil, `~` altında tutun.
-
-| `ostep-projects/concurrency-xv6-threads/src/` | Task 3: kernel thread'ler (`clone()`, `join()`, `thread_create`, ticket lock). Test: `threadtest` |
-| `ostep-projects/vm-xv6-intro/src/` | Task 4: NULL pointer koruması ve `mprotect()`/`munprotect()`. Test: `nulltest`, `vmtest` |
